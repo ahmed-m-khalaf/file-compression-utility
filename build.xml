@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="File Compression Utility" default="jar">
+    <target name="compile">
+        <mkdir dir="build/classes"/>
+        <javac srcdir="src" destdir="build/classes" source="1.8" target="1.8"
+               encoding="UTF-8" includeantruntime="false"/>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="dist"/>
+        <jar destfile="dist/FileCompressionUtility.jar" basedir="build/classes">
+            <manifest><attribute name="Main-Class" value="filecompression.Main"/></manifest>
+        </jar>
+    </target>
+    <target name="run" depends="jar">
+        <java jar="dist/FileCompressionUtility.jar" fork="true" failonerror="true"/>
+    </target>
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+</project>
